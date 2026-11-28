@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PREPATH.AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#top">MySite</a>
+            <nav aria-label="Primary">
+                <ul class="nav-list">
+                    <li><a href="#top" aria-current="page">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="container">
+        <section class="hero">
+            <h1>Build a clean webpage fast</h1>
+            <p>
+                A lightweight, responsive starter page using semantic HTML, modern CSS layout,
+                and minimal JavaScript with zero external dependencies.
+            </p>
+            <a class="btn" href="#contact">Get in touch</a>
+        </section>
+
+        <section id="features" class="section-stack" aria-labelledby="features-heading">
+            <h2 id="features-heading">Features</h2>
+            <div class="card-grid">
+                <article class="card">
+                    <h3>Responsive Grid</h3>
+                    <p>Cards automatically wrap and resize cleanly across phones, tablets, and desktops.</p>
+                </article>
+                <article class="card">
+                    <h3>Semantic HTML</h3>
+                    <p>Built with proper landmarks, heading order, and accessible native controls.</p>
+                </article>
+                <article class="card">
+                    <h3>Zero Build Step</h3>
+                    <p>Just one self-contained HTML file you can open directly in any browser.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="faq" class="section-stack" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <details name="faq">
+                <summary>Can I split CSS and JS into separate files later?</summary>
+                <p>Yes. Move the style block into a <code>styles.css</code> file and the script block into
+                    <code>app.js</code>.
+                </p>
+            </details>
+            <details name="faq">
+                <summary>How do I customize the colors?</summary>
+                <p>Edit the CSS custom properties inside <code>:root</code> at the top of the stylesheet.</p>
+            </details>
+        </section>
+
+        <section id="contact" class="section-stack" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contact</h2>
+            <form class="contact-form" id="contact-form">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="3" required></textarea>
+                </div>
+                <div>
+                    <button class="btn" type="submit">Send message</button>
+                </div>
+                <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 MySite. Simple frontend starter.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
