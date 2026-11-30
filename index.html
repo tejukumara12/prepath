@@ -4,21 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PREPATH.AI</title>
+    <title>PREPATH.AI | Video Lessons &amp; Interactive Practice</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
 </head>
 
 <body>
     <header class="site-header">
+        <a href="#main-heading" class="skip-link visually-hidden">Skip to content</a>
         <div class="container header-inner">
             <a class="brand" href="#top">PREPATH.AI</a>
             <nav aria-label="Primary">
                 <ul class="nav-list">
                     <li><a href="#top" aria-current="page">Home</a></li>
-                    <li><a href="#features">Features</a></li>
+                    <li><a href="#videos">Video Lessons</a></li>
+                    <li><a href="#practice">Practice</a></li>
                     <li><a href="#faq">FAQ</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="login.html">Log in</a></li>
                 </ul>
             </nav>
         </div>
@@ -26,72 +28,151 @@
 
     <main id="top" class="container">
         <section class="hero">
-            <h1>Build a clean webpage fast</h1>
+            <h1 id="main-heading" tabindex="-1">Watch YouTube lessons &amp; practice what you learn</h1>
             <p>
-                A lightweight, responsive starter page using semantic HTML, modern CSS layout,
-                and minimal JavaScript with zero external dependencies.
+                Explore bite-sized programming video lessons and sharpen your skills with
+                instant practice questions on PREPATH.AI.
             </p>
-            <a class="btn" href="#contact">Get in touch</a>
-        </section>
-
-        <section id="features" class="section-stack" aria-labelledby="features-heading">
-            <h2 id="features-heading">Features</h2>
-            <div class="card-grid">
-                <article class="card">
-                    <h3>Responsive Grid</h3>
-                    <p>Cards automatically wrap and resize cleanly across phones, tablets, and desktops.</p>
-                </article>
-                <article class="card">
-                    <h3>Semantic HTML</h3>
-                    <p>Built with proper landmarks, heading order, and accessible native controls.</p>
-                </article>
-                <article class="card">
-                    <h3>Zero Build Step</h3>
-                    <p>Just one self-contained HTML file you can open directly in any browser.</p>
-                </article>
+            <div class="hero-actions">
+                <a class="btn" href="#videos">Watch Lessons</a>
+                <a class="btn btn-secondary" href="#practice">Start Practice</a>
             </div>
         </section>
 
-        <section id="faq" class="section-stack" aria-labelledby="faq-heading">
-            <h2 id="faq-heading">Frequently Asked Questions</h2>
-            <details name="faq">
-                <summary>Can I split CSS and JS into separate files later?</summary>
-                <p>Yes. Move the style block into a <code>styles.css</code> file and the script block into
-                    <code>app.js</code>.
-                </p>
-            </details>
-            <details name="faq">
-                <summary>How do I customize the colors?</summary>
-                <p>Edit the CSS custom properties inside <code>:root</code> at the top of the stylesheet.</p>
-            </details>
+        <section id="videos" class="section-stack">
+            <h2>Video Lessons</h2>
+            <p class="section-lead">Pick a curated lesson below or load any YouTube video to study alongside your practice.</p>
+
+            <div class="lesson-list" role="group" aria-label="Featured video lessons">
+                <button
+                    type="button"
+                    class="lesson-btn"
+                    data-video-id="916GWv2Qs08"
+                    data-video-title="HTML Tutorial - Website Crash Course for Beginners"
+                    aria-pressed="true"
+                >
+                    1. HTML Crash Course
+                </button>
+                <button
+                    type="button"
+                    class="lesson-btn"
+                    data-video-id="HGTJBPNC-Gw"
+                    data-video-title="HTML &amp; CSS Full Course for Free"
+                    aria-pressed="false"
+                >
+                    2. HTML &amp; CSS Full Course
+                </button>
+                <button
+                    type="button"
+                    class="lesson-btn"
+                    data-video-id="hdI2bqOjy3c"
+                    data-video-title="JavaScript Crash Course For Beginners"
+                    aria-pressed="false"
+                >
+                    3. JavaScript Crash Course
+                </button>
+            </div>
+
+            <div class="video-card">
+                <div class="video-frame-wrap">
+                    <iframe
+                        id="lesson-player"
+                        src="https://www.youtube.com/embed/916GWv2Qs08"
+                        title="HTML Tutorial - Website Crash Course for Beginners (YouTube video player)"
+                        width="1280"
+                        height="720"
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+                <div class="video-meta">
+                    <p id="current-lesson-title" class="video-title">Now playing: HTML Tutorial - Website Crash Course for Beginners</p>
+                    <a
+                        id="youtube-fallback-link"
+                        class="inline-link"
+                        href="https://www.youtube.com/watch?v=916GWv2Qs08"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Watch directly on YouTube
+                    </a>
+                </div>
+            </div>
+
+            <form id="custom-video-form" class="custom-video-form">
+                <div class="field">
+                    <label for="youtube-url">Load another YouTube video</label>
+                    <span id="youtube-url-hint" class="field-hint">
+                        Paste a youtube.com/watch, youtu.be link, or 11-character video ID.
+                    </span>
+                    <div class="inline-input-row">
+                        <input
+                            id="youtube-url"
+                            name="youtubeUrl"
+                            type="text"
+                            autocorrect="off"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            aria-describedby="youtube-url-hint"
+                            required
+                        >
+                        <button class="btn" type="submit">Load Video</button>
+                    </div>
+                </div>
+                <p id="video-status" class="status-message" role="status" aria-live="polite"></p>
+            </form>
         </section>
 
-        <section id="contact" class="section-stack" aria-labelledby="contact-heading">
-            <h2 id="contact-heading">Contact</h2>
-            <form class="contact-form" id="contact-form">
-                <div class="field">
-                    <label for="name">Name</label>
-                    <input id="name" name="name" type="text" autocomplete="name" required>
+        <section id="practice" class="section-stack">
+            <h2>Interactive Practice</h2>
+            <p class="section-lead">Test what you just watched. Select an option and check your answer for instant feedback.</p>
+
+            <div class="practice-card">
+                <div class="quiz-progress-row">
+                    <label id="quiz-progress-label" for="quiz-progress">Question 1 of 4</label>
+                    <span id="quiz-score-label" class="score-badge">Score: 0 / 4</span>
                 </div>
-                <div class="field">
-                    <label for="email">Email</label>
-                    <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
-                </div>
-                <div class="field">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="3" required></textarea>
-                </div>
-                <div>
-                    <button class="btn" type="submit">Send message</button>
-                </div>
-                <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
-            </form>
+                <progress id="quiz-progress" max="4" value="0">0%</progress>
+
+                <form id="practice-form">
+                    <fieldset class="quiz-fieldset">
+                        <legend id="question-text" class="quiz-legend"></legend>
+                        <div id="quiz-options" class="choice-list"></div>
+                    </fieldset>
+
+                    <div class="quiz-actions">
+                        <button class="btn" type="submit" id="check-answer-btn">Check Answer</button>
+                        <button class="btn btn-secondary" type="button" id="next-question-btn" hidden>Next Question</button>
+                        <button class="btn btn-secondary" type="button" id="restart-quiz-btn" hidden>Practice Again</button>
+                    </div>
+
+                    <p id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="faq" class="section-stack">
+            <h2>Frequently Asked Questions</h2>
+            <details name="faq">
+                <summary>How do I watch my own YouTube study video?</summary>
+                <p>Paste any YouTube watch URL, short <code>youtu.be</code> link, or 11-character video ID into the loader above and click <strong>Load Video</strong>.</p>
+            </details>
+            <details name="faq">
+                <summary>How does the practice section work?</summary>
+                <p>Choose an answer and click <strong>Check Answer</strong> to get immediate feedback and track your score across all questions.</p>
+            </details>
+            <details name="faq">
+                <summary>What if a YouTube video says embedding is disabled?</summary>
+                <p>Some YouTube creators restrict embedding or local <code>file://</code> playback. Click <strong>Watch directly on YouTube</strong> below the player or serve the site over Live Server.</p>
+            </details>
         </section>
     </main>
 
     <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2026 PREPATH.AI. Simple frontend starter.</p>
+            <p>&copy; 2026 PREPATH.AI. Watch, learn, and practice.</p>
         </div>
     </footer>
 </body>

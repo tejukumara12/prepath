@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in | PREPATH.AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="#main-heading" class="skip-link visually-hidden">Skip to content</a>
+        <div class="container header-inner">
+            <a class="brand" href="index.html">PREPATH.AI</a>
+            <nav aria-label="Primary">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#videos">Video Lessons</a></li>
+                    <li><a href="index.html#practice">Practice</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="login.html" aria-current="page">Log in</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container auth-main">
+        <section class="auth-section">
+            <h1 id="main-heading" tabindex="-1">Sign in to PREPATH.AI</h1>
+            <p class="section-lead">Access your saved video lessons and practice progress.</p>
+
+            <form id="login-form" class="login-card" method="post">
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <span id="email-hint" class="field-hint">Format: you@example.com</span>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="username"
+                        spellcheck="false"
+                        enterkeyhint="next"
+                        aria-describedby="email-hint"
+                        data-error="email-error"
+                        required
+                    >
+                    <div id="email-error" class="error-msg">
+                        <span role="img" aria-label="Error">✕</span> Enter an email address in the format you@example.com.
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="current-password">Password</label>
+                    <span id="password-hint" class="field-hint">Enter your current account password.</span>
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="current-password"
+                            name="password"
+                            autocomplete="current-password"
+                            enterkeyhint="done"
+                            aria-describedby="password-hint"
+                            data-error="password-error"
+                            required
+                        >
+                        <button
+                            type="button"
+                            id="toggle-password"
+                            class="btn btn-secondary toggle-pw-btn"
+                            aria-pressed="false"
+                            aria-controls="current-password"
+                        >
+                            Show password
+                        </button>
+                    </div>
+                    <div id="password-error" class="error-msg">
+                        <span role="img" aria-label="Error">✕</span> Please enter your password.
+                    </div>
+                </div>
+
+                <div class="login-actions">
+                    <button class="btn" type="submit">Sign In</button>
+                    <a class="inline-link" href="#forgot-help" id="forgot-password-link">Forgot password?</a>
+                </div>
+
+                <p id="login-status" class="status-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <section id="forgot-help" class="help-card" hidden>
+                <h2>Need help signing in?</h2>
+                <p>
+                    This frontend starter validates your sign-in inputs locally. Connect your authentication
+                    backend to send password reset links by email.
+                </p>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 PREPATH.AI. Watch, learn, and practice.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
