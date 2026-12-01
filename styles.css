@@ -318,6 +318,13 @@
         gap: 0.75rem;
     }
 
+    .video-meta-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: safe center;
+        gap: 0.75rem;
+    }
+
     .video-title {
         font-weight: 600;
     }
@@ -553,6 +560,272 @@
     .field:has(:is(:user-invalid, .user-invalid-fallback)) .error-msg,
     .login-card input:is(:user-invalid, .user-invalid-fallback) + .error-msg {
         display: block;
+    }
+
+    .dashboard-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: safe end;
+        justify-content: space-between;
+        gap: 1.25rem;
+    }
+
+    .dashboard-title-group {
+        display: grid;
+        gap: 0.5rem;
+
+        h1 {
+            font-size: clamp(1.75rem, 1.1rem + 2.5vw, 2.75rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+    }
+
+    .dashboard-header-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .overall-card,
+    .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-block-start: 3px solid var(--accent-orange);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        display: grid;
+        gap: 0.65rem;
+    }
+
+    .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+        gap: 1rem;
+    }
+
+    .stat-card h2 {
+        font-size: 0.95rem;
+        color: var(--muted);
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--accent);
+        line-height: 1.2;
+    }
+
+    .stat-note {
+        font-size: 0.9rem;
+        color: var(--muted);
+    }
+
+    .table-wrapper {
+        overflow: auto;
+        max-inline-size: 100%;
+        max-block-size: min(500px, 80dvh);
+        container-type: inline-size;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-block-start: 3px solid var(--accent-orange);
+        border-radius: var(--radius);
+    }
+
+    .table-caption {
+        text-align: start;
+        font-weight: 600;
+        padding: 1rem 1.25rem 0.5rem;
+        color: var(--muted);
+    }
+
+    .progress-table {
+        inline-size: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        --label-2: "Category";
+        --label-3: "Status";
+        --label-4: "Score / Details";
+        --label-5: "Actions";
+
+        thead {
+            position: sticky;
+            inset-block-start: 0;
+            z-index: 1;
+            background: var(--surface-soft);
+        }
+
+        th,
+        td {
+            text-align: start;
+            padding: 0.85rem 1.25rem;
+            border-block-end: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        thead th {
+            font-size: 0.9rem;
+            color: var(--text);
+            border-block-start: 1px solid var(--border);
+        }
+
+        tbody th {
+            position: sticky;
+            inset-inline-start: 0;
+            background: var(--surface);
+            font-weight: 600;
+        }
+
+        tbody tr:last-child :is(th, td) {
+            border-block-end: 0;
+        }
+    }
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding-block: 0.25rem;
+        padding-inline: 0.65rem;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border: 1px solid currentColor;
+        white-space: nowrap;
+    }
+
+    .status-badge[data-state="done"] {
+        color: var(--success-text);
+        background: var(--success-bg);
+    }
+
+    .status-badge[data-state="pending"] {
+        color: var(--accent-hover);
+        background: var(--surface-soft);
+    }
+
+    .table-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: safe center;
+        gap: 0.75rem;
+    }
+
+    .table-btn {
+        min-block-size: 38px;
+        padding-block: 0.35rem;
+        padding-inline: 0.85rem;
+        font-size: 0.9rem;
+    }
+
+    @container (width < 600px) {
+        .progress-table,
+        .progress-table thead,
+        .progress-table tbody,
+        .progress-table tr,
+        .progress-table th,
+        .progress-table td {
+            display: block;
+        }
+
+        .progress-table thead {
+            display: none;
+        }
+
+        .progress-table tbody {
+            padding: 0.75rem;
+        }
+
+        .progress-table tr {
+            margin-block-end: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            background: var(--surface);
+        }
+
+        .progress-table tr:last-child {
+            margin-block-end: 0;
+        }
+
+        .progress-table tbody th {
+            position: sticky;
+            inset-block-start: 0;
+            z-index: 2;
+            background: var(--surface-soft);
+            border-start-start-radius: 0.5rem;
+            border-start-end-radius: 0.5rem;
+        }
+
+        .progress-table td {
+            padding: 0.65rem 1rem;
+        }
+
+        .progress-table td:nth-child(2)::before {
+            content: var(--label-2) ": ";
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .progress-table td:nth-child(3)::before {
+            content: var(--label-3) ": ";
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .progress-table td:nth-child(4)::before {
+            content: var(--label-4) ": ";
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .progress-table td:nth-child(5)::before {
+            content: var(--label-5) ": ";
+            display: block;
+            margin-block-end: 0.4rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+    }
+
+    dialog[open] {
+        inline-size: min(100% - 2rem, 28rem);
+        padding: 0;
+        border: 1px solid var(--border);
+        border-block-start: 4px solid var(--accent);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text);
+    }
+
+    dialog:modal {
+        overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+        overflow: hidden;
+        overscroll-behavior: contain;
+        background: rgb(42 18 13 / 0.55);
+    }
+
+    .dialog-body {
+        padding: 1.5rem;
+        display: grid;
+        gap: 1rem;
+
+        h1 {
+            font-size: 1.35rem;
+            line-height: 1.25;
+        }
+
+        p {
+            color: var(--muted);
+        }
+    }
+
+    .dialog-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.75rem;
     }
 
     details {

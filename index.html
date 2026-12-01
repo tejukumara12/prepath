@@ -19,6 +19,7 @@
                     <li><a href="#top" aria-current="page">Home</a></li>
                     <li><a href="#videos">Video Lessons</a></li>
                     <li><a href="#practice">Practice</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
                     <li><a href="#faq">FAQ</a></li>
                     <li><a href="login.html">Log in</a></li>
                 </ul>
@@ -89,15 +90,25 @@
                 </div>
                 <div class="video-meta">
                     <p id="current-lesson-title" class="video-title">Now playing: HTML Tutorial - Website Crash Course for Beginners</p>
-                    <a
-                        id="youtube-fallback-link"
-                        class="inline-link"
-                        href="https://www.youtube.com/watch?v=916GWv2Qs08"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Watch directly on YouTube
-                    </a>
+                    <div class="video-meta-actions">
+                        <button
+                            type="button"
+                            id="toggle-lesson-complete"
+                            class="btn btn-secondary"
+                            aria-pressed="false"
+                        >
+                            Mark lesson completed
+                        </button>
+                        <a
+                            id="youtube-fallback-link"
+                            class="inline-link"
+                            href="https://www.youtube.com/watch?v=916GWv2Qs08"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Watch directly on YouTube
+                        </a>
+                    </div>
                 </div>
             </div>
 

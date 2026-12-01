@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | PREPATH.AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a href="#main-heading" class="skip-link visually-hidden">Skip to content</a>
+        <div class="container header-inner">
+            <a class="brand" href="index.html">PREPATH.AI</a>
+            <nav aria-label="Primary">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#videos">Video Lessons</a></li>
+                    <li><a href="index.html#practice">Practice</a></li>
+                    <li><a href="dashboard.html" aria-current="page">Dashboard</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="dashboard-root" class="container">
+        <section class="dashboard-header">
+            <div class="dashboard-title-group">
+                <h1 id="main-heading" tabindex="-1">Student Progress Dashboard</h1>
+                <p id="student-greeting" class="section-lead">
+                    Track your completed YouTube lessons and practice quiz scores in one place.
+                </p>
+            </div>
+            <div class="dashboard-header-actions">
+                <a class="btn" href="index.html#videos">Resume Learning</a>
+                <button type="button" id="open-reset-dialog" class="btn btn-secondary">Reset Progress</button>
+            </div>
+        </section>
+
+        <section class="section-stack">
+            <div class="overall-card">
+                <div class="quiz-progress-row">
+                    <label id="overall-progress-label" for="overall-progress">Overall Course Progress</label>
+                    <span id="overall-progress-percent" class="score-badge">0%</span>
+                </div>
+                <progress id="overall-progress" max="100" value="0">0%</progress>
+                <p id="overall-progress-summary" class="field-hint">
+                    0 of 3 video lessons completed &middot; 0 of 4 practice questions best score.
+                </p>
+            </div>
+
+            <div class="stat-grid">
+                <article class="stat-card">
+                    <h2>Lessons Watched</h2>
+                    <p id="stat-lessons" class="stat-value">0 / 3</p>
+                    <p class="stat-note">Mark lessons complete after watching.</p>
+                </article>
+                <article class="stat-card">
+                    <h2>Best Quiz Score</h2>
+                    <p id="stat-best-score" class="stat-value">0 / 4</p>
+                    <p id="stat-best-percent" class="stat-note">0% accuracy</p>
+                </article>
+                <article class="stat-card">
+                    <h2>Latest Attempt</h2>
+                    <p id="stat-last-score" class="stat-value">Not started</p>
+                    <p id="stat-last-updated" class="stat-note">Complete the practice quiz to log a score.</p>
+                </article>
+                <article class="stat-card">
+                    <h2>Quiz Attempts</h2>
+                    <p id="stat-attempts" class="stat-value">0</p>
+                    <p class="stat-note">Keep practicing to reach 100%.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-stack">
+            <h2>Module Progress</h2>
+            <p class="section-lead">Review each video lesson and the practice quiz, or update completion status directly.</p>
+
+            <div tabindex="0" role="region" aria-labelledby="progress-table-caption" class="table-wrapper">
+                <table class="progress-table">
+                    <caption id="progress-table-caption" class="table-caption">
+                        Student progress across video lessons and interactive practice
+                    </caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Lesson / Module</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Score / Details</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="progress-table-body"></tbody>
+                </table>
+            </div>
+
+            <p id="dashboard-status" class="status-message" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <dialog id="reset-dialog" aria-labelledby="reset-dialog-title">
+        <div class="dialog-body">
+            <h1 id="reset-dialog-title">Reset all progress?</h1>
+            <p>This clears your completed video lessons and saved practice quiz scores from this browser.</p>
+            <form method="dialog" class="dialog-actions">
+                <button value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+                <button value="reset" class="btn">Reset Progress</button>
+            </form>
+        </div>
+    </dialog>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 PREPATH.AI. Watch, learn, and practice.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
