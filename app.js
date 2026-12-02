@@ -4,17 +4,57 @@ const DEFAULT_LESSONS = [
     {
         id: "916GWv2Qs08",
         title: "HTML Tutorial - Website Crash Course for Beginners",
-        category: "YouTube Lesson 1"
+        category: "Frontend"
     },
     {
         id: "HGTJBPNC-Gw",
         title: "HTML & CSS Full Course for Free",
-        category: "YouTube Lesson 2"
+        category: "Frontend"
     },
     {
         id: "hdI2bqOjy3c",
         title: "JavaScript Crash Course For Beginners",
-        category: "YouTube Lesson 3"
+        category: "Frontend"
+    },
+    {
+        id: "rfscVS0vtbw",
+        title: "Learn Python - Full Course for Beginners",
+        category: "Programming"
+    },
+    {
+        id: "RGOj5yH7evk",
+        title: "Git and GitHub for Beginners",
+        category: "Tools"
+    },
+    {
+        id: "HXV3zeQKqGY",
+        title: "SQL Tutorial - Full Database Course for Beginners",
+        category: "Databases"
+    },
+    {
+        id: "bMknfKXIFA8",
+        title: "React Course - Beginner's Tutorial",
+        category: "Frontend"
+    },
+    {
+        id: "SpwzRDUQ1GI",
+        title: "Learn TypeScript - Full Course for Beginners",
+        category: "Frontend"
+    },
+    {
+        id: "Oe421EPjeBE",
+        title: "Node.js and Express.js Full Course",
+        category: "Backend"
+    },
+    {
+        id: "ZdU4wMyiTSs",
+        title: "Data Structures Easy to Advanced Course",
+        category: "Computer Science"
+    },
+    {
+        id: "i_LwzRVP7bg",
+        title: "Machine Learning for Everybody",
+        category: "Data & AI"
     }
 ];
 
@@ -53,15 +93,15 @@ const practiceQuestions = [
         explanation: "Calling event.preventDefault() inside the submit listener lets you handle answers dynamically."
     },
     {
-        prompt: "4. Why should every YouTube <iframe> include a descriptive title attribute?",
+        prompt: "4. Which attributes should be included when opening an external link in a new tab with target=\"_blank\"?",
         options: [
-            "To increase video resolution automatically",
-            "To give screen reader users an accessible name for the embedded frame",
-            "To enable fullscreen mode",
-            "To skip browser security checks"
+            "rel=\"noopener noreferrer\"",
+            "download=\"true\"",
+            "tabindex=\"1\"",
+            "role=\"button\""
         ],
-        correctIndex: 1,
-        explanation: "Screen readers rely on the iframe's title attribute to announce what the embedded video is about."
+        correctIndex: 0,
+        explanation: "Adding rel=\"noopener noreferrer\" prevents the new tab from accessing window.opener and avoids sending referrer details."
     }
 ];
 
@@ -139,133 +179,46 @@ function formatDateLabel(isoString) {
     });
 }
 
-const lessonButtons = document.querySelectorAll(".lesson-btn");
-const player = document.getElementById("lesson-player");
-const currentLessonTitle = document.getElementById("current-lesson-title");
-const fallbackLink = document.getElementById("youtube-fallback-link");
-const toggleLessonCompleteBtn = document.getElementById("toggle-lesson-complete");
-const customVideoForm = document.getElementById("custom-video-form");
-const youtubeInput = document.getElementById("youtube-url");
+const videoLibrary = document.getElementById("video-library");
 const videoStatus = document.getElementById("video-status");
 
-let activeVideoId = DEFAULT_LESSONS[0].id;
+if (videoLibrary) {
+    const lessonCompleteButtons = videoLibrary.querySelectorAll(".lesson-complete-btn");
 
-function syncLessonCompleteButton() {
-    if (!toggleLessonCompleteBtn) return;
-    const progress = loadProgress();
-    const record = progress.lessons[activeVideoId];
-    if (!record) {
-        toggleLessonCompleteBtn.hidden = true;
-        return;
-    }
-    toggleLessonCompleteBtn.hidden = false;
-    toggleLessonCompleteBtn.setAttribute("aria-pressed", String(record.completed));
-    toggleLessonCompleteBtn.textContent = record.completed ? "✓ Lesson completed" : "Mark lesson completed";
-}
+    const syncAllLessonButtons = () => {
+        const progress = loadProgress();
+        lessonCompleteButtons.forEach((button) => {
+            const { videoId, videoTitle } = button.dataset;
+            const completed = Boolean(progress.lessons[videoId]?.completed);
+            button.setAttribute("aria-pressed", String(completed));
+            button.textContent = completed ? "✓ Completed" : "Mark completed";
+            button.setAttribute(
+                "aria-label",
+                completed ? `✓ Completed: ${videoTitle}` : `Mark completed: ${videoTitle}`
+            );
+        });
+    };
 
-function setActiveVideo(videoId, titleText) {
-    activeVideoId = videoId;
-    player.src = `https://www.youtube.com/embed/${videoId}`;
-    player.title = `${titleText} (YouTube video player)`;
-    currentLessonTitle.textContent = `Now playing: ${titleText}`;
-    fallbackLink.href = `https://www.youtube.com/watch?v=${videoId}`;
-
-    lessonButtons.forEach((btn) => {
-        const isCurrent = btn.dataset.videoId === videoId;
-        btn.setAttribute("aria-pressed", String(isCurrent));
-    });
-
-    syncLessonCompleteButton();
-}
-
-function extractYouTubeId(rawValue) {
-    const trimmed = rawValue.trim();
-    if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) {
-        return trimmed;
-    }
-
-    try {
-        const parsed = new URL(trimmed);
-        const host = parsed.hostname.replace(/^www\./, "");
-
-        if (host === "youtu.be") {
-            const id = parsed.pathname.slice(1).split("/")[0];
-            return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
-        }
-
-        if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
-            const vParam = parsed.searchParams.get("v");
-            if (vParam && /^[A-Za-z0-9_-]{11}$/.test(vParam)) {
-                return vParam;
-            }
-            const parts = parsed.pathname.split("/").filter(Boolean);
-            if ((parts[0] === "embed" || parts[0] === "shorts" || parts[0] === "live") && /^[A-Za-z0-9_-]{11}$/.test(parts[1] || "")) {
-                return parts[1];
-            }
-        }
-    } catch {
-        return null;
-    }
-
-    return null;
-}
-
-if (player && customVideoForm && youtubeInput && videoStatus) {
-    const requestedVideo = new URLSearchParams(window.location.search).get("video");
-    const matchedLesson = DEFAULT_LESSONS.find((item) => item.id === requestedVideo);
-    if (matchedLesson) {
-        setActiveVideo(matchedLesson.id, matchedLesson.title);
-    } else {
-        syncLessonCompleteButton();
-    }
-
-    lessonButtons.forEach((button) => {
+    lessonCompleteButtons.forEach((button) => {
         button.addEventListener("click", () => {
             const { videoId, videoTitle } = button.dataset;
-            setActiveVideo(videoId, videoTitle);
-            videoStatus.textContent = "";
-            delete videoStatus.dataset.state;
-        });
-    });
-
-    if (toggleLessonCompleteBtn) {
-        toggleLessonCompleteBtn.addEventListener("click", () => {
             const progress = loadProgress();
-            const entry = progress.lessons[activeVideoId];
+            const entry = progress.lessons[videoId];
             if (!entry) return;
             entry.completed = !entry.completed;
             entry.completedAt = entry.completed ? new Date().toISOString() : null;
             saveProgress(progress);
-            syncLessonCompleteButton();
-            videoStatus.dataset.state = "ok";
-            videoStatus.textContent = entry.completed
-                ? "✓ Lesson marked as completed on your Dashboard."
-                : "Lesson marked as in progress.";
+            syncAllLessonButtons();
+            if (videoStatus) {
+                videoStatus.dataset.state = "ok";
+                videoStatus.textContent = entry.completed
+                    ? `✓ Marked "${videoTitle}" as completed on your Dashboard.`
+                    : `Updated "${videoTitle}" to in progress.`;
+            }
         });
-    }
-
-    customVideoForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const videoId = extractYouTubeId(youtubeInput.value);
-
-        if (!videoId) {
-            youtubeInput.setAttribute("aria-invalid", "true");
-            videoStatus.dataset.state = "error";
-            videoStatus.textContent = "✕ Please enter a valid YouTube link or 11-character video ID.";
-            youtubeInput.focus();
-            return;
-        }
-
-        youtubeInput.removeAttribute("aria-invalid");
-        setActiveVideo(videoId, `Custom YouTube Video (${videoId})`);
-        videoStatus.dataset.state = "ok";
-        videoStatus.textContent = `✓ Loaded YouTube video ${videoId}.`;
-        customVideoForm.reset();
     });
 
-    youtubeInput.addEventListener("input", () => {
-        youtubeInput.removeAttribute("aria-invalid");
-    });
+    syncAllLessonButtons();
 }
 
 const practiceForm = document.getElementById("practice-form");
@@ -584,7 +537,7 @@ if (dashboardRoot) {
         const bestPct = Math.round((bestScore / totalQuestions) * 100);
 
         if (progress.studentEmail) {
-            studentGreeting.textContent = `Signed in as ${progress.studentEmail}. Track your completed video lessons and practice quiz scores.`;
+            studentGreeting.textContent = `Signed in as ${progress.studentEmail}. Track your completed YouTube lessons and practice quiz scores.`;
         } else {
             studentGreeting.textContent = "Guest session. Sign in on the Log in page or start watching lessons to track your progress.";
         }
@@ -626,7 +579,7 @@ if (dashboardRoot) {
             const detailCell = document.createElement("td");
             detailCell.textContent = entry.completed
                 ? `Completed ${formatDateLabel(entry.completedAt)}`
-                : "Video lesson ready";
+                : "Video link ready";
 
             const actionCell = document.createElement("td");
             const actionsWrap = document.createElement("div");
@@ -651,7 +604,10 @@ if (dashboardRoot) {
 
             const watchLink = document.createElement("a");
             watchLink.className = "inline-link";
-            watchLink.href = `index.html?video=${encodeURIComponent(lesson.id)}#videos`;
+            watchLink.href = `https://www.youtube.com/watch?v=${lesson.id}`;
+            watchLink.target = "_blank";
+            watchLink.rel = "noopener noreferrer";
+            watchLink.setAttribute("aria-label", `Watch on YouTube: ${lesson.title}`);
             watchLink.textContent = "Watch";
 
             actionsWrap.append(toggleBtn, watchLink);

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PREPATH.AI | Video Lessons &amp; Interactive Practice</title>
+    <title>PREPATH.AI | Video Links &amp; Interactive Practice</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
 </head>
@@ -17,7 +17,7 @@
             <nav aria-label="Primary">
                 <ul class="nav-list">
                     <li><a href="#top" aria-current="page">Home</a></li>
-                    <li><a href="#videos">Video Lessons</a></li>
+                    <li><a href="#videos">Video Links</a></li>
                     <li><a href="#practice">Practice</a></li>
                     <li><a href="dashboard.html">Dashboard</a></li>
                     <li><a href="#faq">FAQ</a></li>
@@ -29,111 +29,323 @@
 
     <main id="top" class="container">
         <section class="hero">
-            <h1 id="main-heading" tabindex="-1">Watch YouTube lessons &amp; practice what you learn</h1>
+            <h1 id="main-heading" tabindex="-1">Curated YouTube video links &amp; interactive practice</h1>
             <p>
-                Explore bite-sized programming video lessons and sharpen your skills with
-                instant practice questions on PREPATH.AI.
+                Open any curated programming course directly on YouTube, mark lessons complete,
+                and test what you learn with instant practice questions on PREPATH.AI.
             </p>
             <div class="hero-actions">
-                <a class="btn" href="#videos">Watch Lessons</a>
+                <a class="btn" href="#videos">Browse Video Links</a>
                 <a class="btn btn-secondary" href="#practice">Start Practice</a>
             </div>
         </section>
 
         <section id="videos" class="section-stack">
-            <h2>Video Lessons</h2>
-            <p class="section-lead">Pick a curated lesson below or load any YouTube video to study alongside your practice.</p>
+            <h2>YouTube Video Links</h2>
+            <p class="section-lead">
+                Open any course link below directly on YouTube. Mark a lesson completed to update your Student Dashboard.
+            </p>
 
-            <div class="lesson-list" role="group" aria-label="Featured video lessons">
-                <button
-                    type="button"
-                    class="lesson-btn"
-                    data-video-id="916GWv2Qs08"
-                    data-video-title="HTML Tutorial - Website Crash Course for Beginners"
-                    aria-pressed="true"
-                >
-                    1. HTML Crash Course
-                </button>
-                <button
-                    type="button"
-                    class="lesson-btn"
-                    data-video-id="HGTJBPNC-Gw"
-                    data-video-title="HTML &amp; CSS Full Course for Free"
-                    aria-pressed="false"
-                >
-                    2. HTML &amp; CSS Full Course
-                </button>
-                <button
-                    type="button"
-                    class="lesson-btn"
-                    data-video-id="hdI2bqOjy3c"
-                    data-video-title="JavaScript Crash Course For Beginners"
-                    aria-pressed="false"
-                >
-                    3. JavaScript Crash Course
-                </button>
-            </div>
-
-            <div class="video-card">
-                <div class="video-frame-wrap">
-                    <iframe
-                        id="lesson-player"
-                        src="https://www.youtube.com/embed/916GWv2Qs08"
-                        title="HTML Tutorial - Website Crash Course for Beginners (YouTube video player)"
-                        width="1280"
-                        height="720"
-                        loading="lazy"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen
-                    ></iframe>
-                </div>
-                <div class="video-meta">
-                    <p id="current-lesson-title" class="video-title">Now playing: HTML Tutorial - Website Crash Course for Beginners</p>
-                    <div class="video-meta-actions">
-                        <button
-                            type="button"
-                            id="toggle-lesson-complete"
-                            class="btn btn-secondary"
-                            aria-pressed="false"
-                        >
-                            Mark lesson completed
-                        </button>
+            <ul id="video-library" class="video-card-grid">
+                <li class="lesson-card">
+                    <span class="topic-tag">Frontend</span>
+                    <h3>HTML Tutorial - Website Crash Course for Beginners</h3>
+                    <p class="lesson-desc">Covers elements, headings, links, images, forms, and semantic structure.</p>
+                    <div class="lesson-card-actions">
                         <a
-                            id="youtube-fallback-link"
-                            class="inline-link"
+                            class="btn"
                             href="https://www.youtube.com/watch?v=916GWv2Qs08"
                             target="_blank"
                             rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: HTML Tutorial - Website Crash Course for Beginners"
                         >
-                            Watch directly on YouTube
+                            Watch on YouTube
                         </a>
-                    </div>
-                </div>
-            </div>
-
-            <form id="custom-video-form" class="custom-video-form">
-                <div class="field">
-                    <label for="youtube-url">Load another YouTube video</label>
-                    <span id="youtube-url-hint" class="field-hint">
-                        Paste a youtube.com/watch, youtu.be link, or 11-character video ID.
-                    </span>
-                    <div class="inline-input-row">
-                        <input
-                            id="youtube-url"
-                            name="youtubeUrl"
-                            type="text"
-                            autocorrect="off"
-                            autocapitalize="none"
-                            spellcheck="false"
-                            aria-describedby="youtube-url-hint"
-                            required
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="916GWv2Qs08"
+                            data-video-title="HTML Tutorial - Website Crash Course for Beginners"
+                            aria-pressed="false"
+                            aria-label="Mark completed: HTML Tutorial - Website Crash Course for Beginners"
                         >
-                        <button class="btn" type="submit">Load Video</button>
+                            Mark completed
+                        </button>
                     </div>
-                </div>
-                <p id="video-status" class="status-message" role="status" aria-live="polite"></p>
-            </form>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Frontend</span>
+                    <h3>HTML &amp; CSS Full Course for Free</h3>
+                    <p class="lesson-desc">Step-by-step walkthrough from HTML basics through CSS layout and styling.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=HGTJBPNC-Gw"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: HTML and CSS Full Course for Free"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="HGTJBPNC-Gw"
+                            data-video-title="HTML & CSS Full Course for Free"
+                            aria-pressed="false"
+                            aria-label="Mark completed: HTML and CSS Full Course for Free"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Frontend</span>
+                    <h3>JavaScript Crash Course For Beginners</h3>
+                    <p class="lesson-desc">Variables, functions, loops, modern ES6 syntax, and DOM manipulation.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=hdI2bqOjy3c"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: JavaScript Crash Course For Beginners"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="hdI2bqOjy3c"
+                            data-video-title="JavaScript Crash Course For Beginners"
+                            aria-pressed="false"
+                            aria-label="Mark completed: JavaScript Crash Course For Beginners"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Programming</span>
+                    <h3>Learn Python - Full Course for Beginners</h3>
+                    <p class="lesson-desc">Covers Python syntax, control flow, data structures, files, and mini-projects.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=rfscVS0vtbw"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: Learn Python - Full Course for Beginners"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="rfscVS0vtbw"
+                            data-video-title="Learn Python - Full Course for Beginners"
+                            aria-pressed="false"
+                            aria-label="Mark completed: Learn Python - Full Course for Beginners"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Tools</span>
+                    <h3>Git and GitHub for Beginners</h3>
+                    <p class="lesson-desc">Version control essentials: init, clone, commit, push, branching, and merging.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=RGOj5yH7evk"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: Git and GitHub for Beginners"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="RGOj5yH7evk"
+                            data-video-title="Git and GitHub for Beginners"
+                            aria-pressed="false"
+                            aria-label="Mark completed: Git and GitHub for Beginners"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Databases</span>
+                    <h3>SQL Tutorial - Full Database Course for Beginners</h3>
+                    <p class="lesson-desc">Relational database design, CRUD queries, joins, aggregations, and ER diagrams.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=HXV3zeQKqGY"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: SQL Tutorial - Full Database Course for Beginners"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="HXV3zeQKqGY"
+                            data-video-title="SQL Tutorial - Full Database Course for Beginners"
+                            aria-pressed="false"
+                            aria-label="Mark completed: SQL Tutorial - Full Database Course for Beginners"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Frontend</span>
+                    <h3>React Course - Beginner's Tutorial</h3>
+                    <p class="lesson-desc">Components, props, state, hooks, and building interactive UIs with React.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=bMknfKXIFA8"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: React Course - Beginner's Tutorial"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="bMknfKXIFA8"
+                            data-video-title="React Course - Beginner's Tutorial"
+                            aria-pressed="false"
+                            aria-label="Mark completed: React Course - Beginner's Tutorial"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Frontend</span>
+                    <h3>Learn TypeScript - Full Course for Beginners</h3>
+                    <p class="lesson-desc">Static types, interfaces, unions, generics, and safer JavaScript workflows.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=SpwzRDUQ1GI"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: Learn TypeScript - Full Course for Beginners"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="SpwzRDUQ1GI"
+                            data-video-title="Learn TypeScript - Full Course for Beginners"
+                            aria-pressed="false"
+                            aria-label="Mark completed: Learn TypeScript - Full Course for Beginners"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Backend</span>
+                    <h3>Node.js and Express.js Full Course</h3>
+                    <p class="lesson-desc">Server-side JavaScript, routing, middleware, and building REST APIs.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=Oe421EPjeBE"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: Node.js and Express.js Full Course"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="Oe421EPjeBE"
+                            data-video-title="Node.js and Express.js Full Course"
+                            aria-pressed="false"
+                            aria-label="Mark completed: Node.js and Express.js Full Course"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Computer Science</span>
+                    <h3>Data Structures Easy to Advanced Course</h3>
+                    <p class="lesson-desc">Arrays, linked lists, stacks, queues, trees, hash tables, and graphs.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=ZdU4wMyiTSs"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: Data Structures Easy to Advanced Course"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="ZdU4wMyiTSs"
+                            data-video-title="Data Structures Easy to Advanced Course"
+                            aria-pressed="false"
+                            aria-label="Mark completed: Data Structures Easy to Advanced Course"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+
+                <li class="lesson-card">
+                    <span class="topic-tag">Data &amp; AI</span>
+                    <h3>Machine Learning for Everybody</h3>
+                    <p class="lesson-desc">Supervised and unsupervised learning, KNN, logistic regression, and neural nets.</p>
+                    <div class="lesson-card-actions">
+                        <a
+                            class="btn"
+                            href="https://www.youtube.com/watch?v=i_LwzRVP7bg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Watch on YouTube: Machine Learning for Everybody"
+                        >
+                            Watch on YouTube
+                        </a>
+                        <button
+                            type="button"
+                            class="btn btn-secondary lesson-complete-btn"
+                            data-video-id="i_LwzRVP7bg"
+                            data-video-title="Machine Learning for Everybody"
+                            aria-pressed="false"
+                            aria-label="Mark completed: Machine Learning for Everybody"
+                        >
+                            Mark completed
+                        </button>
+                    </div>
+                </li>
+            </ul>
+
+            <p id="video-status" class="status-message" role="status" aria-live="polite"></p>
         </section>
 
         <section id="practice" class="section-stack">
@@ -167,16 +379,16 @@
         <section id="faq" class="section-stack">
             <h2>Frequently Asked Questions</h2>
             <details name="faq">
-                <summary>How do I watch my own YouTube study video?</summary>
-                <p>Paste any YouTube watch URL, short <code>youtu.be</code> link, or 11-character video ID into the loader above and click <strong>Load Video</strong>.</p>
+                <summary>How do I watch the video lessons?</summary>
+                <p>Click <strong>Watch on YouTube</strong> on any lesson card to open the full course directly on YouTube in a new tab.</p>
+            </details>
+            <details name="faq">
+                <summary>How is my progress saved?</summary>
+                <p>Use <strong>Mark completed</strong> after finishing a video and complete the <strong>Interactive Practice</strong> quiz. All progress appears on your <a class="inline-link" href="dashboard.html">Dashboard</a>.</p>
             </details>
             <details name="faq">
                 <summary>How does the practice section work?</summary>
                 <p>Choose an answer and click <strong>Check Answer</strong> to get immediate feedback and track your score across all questions.</p>
-            </details>
-            <details name="faq">
-                <summary>What if a YouTube video says embedding is disabled?</summary>
-                <p>Some YouTube creators restrict embedding or local <code>file://</code> playback. Click <strong>Watch directly on YouTube</strong> below the player or serve the site over Live Server.</p>
             </details>
         </section>
     </main>
