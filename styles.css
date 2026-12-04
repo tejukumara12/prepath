@@ -317,6 +317,169 @@
         gap: 1rem;
     }
 
+    .platform-grid {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+        gap: 0.9rem;
+    }
+
+    .platform-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-block-start: 3px solid var(--accent);
+        border-radius: var(--radius);
+        padding: 1rem;
+        display: grid;
+        gap: 0.4rem;
+        align-content: start;
+
+        h3 {
+            font-size: 1rem;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+    }
+
+    .lesson-list {
+        display: flex;
+        flex-wrap: wrap;
+        flex-wrap: balance;
+        gap: 0.65rem;
+    }
+
+    .problem-btn {
+        min-block-size: 44px;
+        padding-block: 0.5rem;
+        padding-inline: 0.9rem;
+        border: 1px solid var(--input-border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        color: var(--text);
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            border-color: var(--accent-hover);
+            color: var(--accent-hover);
+        }
+
+        &[aria-pressed="true"] {
+            background: var(--surface-soft);
+            border-color: var(--accent);
+            border-width: 2px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+    }
+
+    .compiler-layout {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    .problem-card,
+    .compiler-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-block-start: 3px solid var(--accent-orange);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+        display: grid;
+        gap: 1rem;
+    }
+
+    .problem-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: safe center;
+        justify-content: space-between;
+        gap: 0.5rem;
+    }
+
+    .difficulty-badge {
+        display: inline-flex;
+        align-items: center;
+        padding-block: 0.2rem;
+        padding-inline: 0.6rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        border: 1px solid currentColor;
+    }
+
+    .difficulty-badge[data-level="easy"] {
+        color: var(--success-text);
+        background: var(--success-bg);
+    }
+
+    .difficulty-badge[data-level="medium"] {
+        color: var(--accent-hover);
+        background: var(--surface-soft);
+    }
+
+    .field-label {
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    .code-sample,
+    .console-output {
+        margin: 0;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        background: var(--bg);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        overflow-x: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    .console-output {
+        background: #1f110e;
+        color: #fff8f5;
+        border-color: var(--input-border);
+        min-block-size: 5.5rem;
+    }
+
+    .problem-source {
+        color: var(--muted);
+        font-size: 0.95rem;
+    }
+
+    .code-editor {
+        inline-size: 100%;
+        min-inline-size: 0;
+        padding: 0.85rem 1rem;
+        border: 1px solid var(--input-border);
+        border-radius: 0.5rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: max(1rem, 0.95em);
+        line-height: 1.5;
+        color: var(--text);
+        background: var(--bg);
+        resize: vertical;
+        tab-size: 4;
+    }
+
+    .compiler-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.65rem;
+    }
+
     .inline-link {
         color: var(--accent);
         font-weight: 600;
@@ -840,7 +1003,7 @@
 
     @media (pointer: coarse) {
         .btn,
-        .lesson-btn,
+        .problem-btn,
         .choice-item,
         .inline-input-row input {
             min-block-size: 52px;

@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PREPATH.AI | Video Links &amp; Interactive Practice</title>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>PREPATH.AI | Video Links, Coding Practice &amp; Python Compiler</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
 </head>
@@ -19,6 +20,7 @@
                     <li><a href="#top" aria-current="page">Home</a></li>
                     <li><a href="#videos">Video Links</a></li>
                     <li><a href="#practice">Practice</a></li>
+                    <li><a href="#coding">Python Lab</a></li>
                     <li><a href="dashboard.html">Dashboard</a></li>
                     <li><a href="#faq">FAQ</a></li>
                     <li><a href="login.html">Log in</a></li>
@@ -31,12 +33,13 @@
         <section class="hero">
             <h1 id="main-heading" tabindex="-1">Curated YouTube video links &amp; interactive practice</h1>
             <p>
-                Open any curated programming course directly on YouTube, mark lessons complete,
-                and test what you learn with instant practice questions on PREPATH.AI.
+                Open curated programming courses on YouTube, solve LeetCode-style challenges with a
+                built-in Python compiler, and track everything on your Student Dashboard.
             </p>
             <div class="hero-actions">
                 <a class="btn" href="#videos">Browse Video Links</a>
-                <a class="btn btn-secondary" href="#practice">Start Practice</a>
+                <a class="btn btn-secondary" href="#coding">Python Compiler</a>
+                <a class="btn btn-secondary" href="#practice">Quick Quiz</a>
             </div>
         </section>
 
@@ -373,6 +376,91 @@
 
                     <p id="quiz-feedback" class="quiz-feedback" role="status" aria-live="polite"></p>
                 </form>
+            </div>
+        </section>
+
+        <section id="coding" class="section-stack">
+            <h2>Coding Practice &amp; Python Compiler</h2>
+            <p class="section-lead">
+                Practice classic interview and algorithm problems inspired by LeetCode, NeetCode, HackerRank,
+                Codewars, and Exercism—and run your Python 3 code directly in the browser.
+            </p>
+
+            <ul class="platform-grid" aria-label="Recommended coding practice platforms">
+                <li class="platform-card">
+                    <h3><a class="inline-link" href="https://leetcode.com/problemset/" target="_blank" rel="noopener noreferrer">LeetCode</a></h3>
+                    <p>Industry-standard technical interview problems sorted by difficulty and topic.</p>
+                </li>
+                <li class="platform-card">
+                    <h3><a class="inline-link" href="https://neetcode.io/practice" target="_blank" rel="noopener noreferrer">NeetCode</a></h3>
+                    <p>Structured Blind 75 and NeetCode 150 roadmaps grouped by algorithm patterns.</p>
+                </li>
+                <li class="platform-card">
+                    <h3><a class="inline-link" href="https://www.hackerrank.com/domains/python" target="_blank" rel="noopener noreferrer">HackerRank</a></h3>
+                    <p>Beginner-friendly Python, SQL, and language skill tracks with step-by-step prompts.</p>
+                </li>
+                <li class="platform-card">
+                    <h3><a class="inline-link" href="https://www.codewars.com/" target="_blank" rel="noopener noreferrer">Codewars</a></h3>
+                    <p>Daily bite-sized Kata challenges to practice clean, idiomatic Python syntax.</p>
+                </li>
+                <li class="platform-card">
+                    <h3><a class="inline-link" href="https://exercism.org/tracks/python" target="_blank" rel="noopener noreferrer">Exercism</a></h3>
+                    <p>Free Python exercises focused on readable code and community mentorship.</p>
+                </li>
+            </ul>
+
+            <div id="problem-tabs" class="lesson-list" role="group" aria-label="Python practice problems"></div>
+
+            <div class="compiler-layout">
+                <article class="problem-card">
+                    <div class="problem-header">
+                        <span id="problem-difficulty" class="difficulty-badge" data-level="easy">Easy</span>
+                        <span id="problem-solved-badge" class="status-badge" data-state="pending">○ Unsolved</span>
+                    </div>
+                    <h3 id="problem-title">1. Two Sum</h3>
+                    <p id="problem-description" class="lesson-desc"></p>
+                    <div>
+                        <p id="problem-example-label" class="field-label">Example</p>
+                        <pre class="code-sample" role="region" aria-labelledby="problem-example-label" tabindex="0"><code id="problem-example"></code></pre>
+                    </div>
+                    <p class="problem-source">
+                        Practice original problem:
+                        <a id="problem-external-link" class="inline-link" href="https://leetcode.com/problems/two-sum/" target="_blank" rel="noopener noreferrer">
+                            Open on LeetCode
+                        </a>
+                    </p>
+                </article>
+
+                <div class="compiler-card">
+                    <div class="field">
+                        <label for="python-code">Python 3 Compiler</label>
+                        <span id="python-code-hint" class="field-hint">
+                            Edit the Python function below. Click Run Code for console output or Run Practice Tests to verify all cases.
+                        </span>
+                        <textarea
+                            id="python-code"
+                            class="code-editor"
+                            rows="12"
+                            spellcheck="false"
+                            autocorrect="off"
+                            autocapitalize="none"
+                            aria-describedby="python-code-hint"
+                        ></textarea>
+                    </div>
+
+                    <div class="compiler-actions">
+                        <button type="button" id="run-python-btn" class="btn">Run Code</button>
+                        <button type="button" id="run-tests-btn" class="btn btn-secondary">Run Practice Tests</button>
+                        <button type="button" id="reset-code-btn" class="btn btn-secondary">Reset Starter</button>
+                    </div>
+
+                    <p id="compiler-status" class="status-message" role="status" aria-live="polite"></p>
+
+                    <div>
+                        <p id="python-output-label" class="field-label">Output</p>
+                        <pre class="console-output" role="region" aria-labelledby="python-output-label" tabindex="0"><code id="python-output">Click "Run Code" or "Run Practice Tests" to execute Python in your browser.</code></pre>
+                    </div>
+                </div>
             </div>
         </section>
 
